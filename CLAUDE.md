@@ -19,7 +19,7 @@
 
 ## Где что на Диске (id)
 - Корневая папка !SAIT-SIDEROS: 1KXqr9bBDbfJ_Nwn4eMcikbbA-7ikLR6v
-- 00 Служебное: 1IzCl418F2FaFClc9HG11mmfLspdahNOn -- «Главная» 1wBY47nYEPajMLibN4hel2CY0U8FQCYHWy-JUe150SYk, «Книги и публикации» 1UAag2N5MV7aj95thL1rKRzO58N37R9v18WzfFP8vYNo, «Театр» 1CJOjsRMKdvSCPLOhceeAPaGcvwiQtkFy1GOMWCU7Cd4, «Log — дежурные записи» 1aTXKG4zJt9C7rpqKStVwGk07px-dufyjOGtMl8PljZM, иконки соцсетей (svg)
+- 00 Служебное: 1IzCl418F2FaFClc9HG11mmfLspdahNOn -- «Главная» 1wBY47nYEPajMLibN4hel2CY0U8FQCYHWy-JUe150SYk, «Книги и публикации» 1UAag2N5MV7aj95thL1rKRzO58N37R9v18WzfFP8vYNo, «Театр» 1CJOjsRMKdvSCPLOhceeAPaGcvwiQtkFy1GOMWCU7Cd4, «Log — дежурные записи» 1aTXKG4zJt9C7rpqKStVwGk07px-dufyjOGtMl8PljZM, «Теги и топонимы — справочник» 1T3Lupw0raNezFEt8dKXq4RZOu0YsRaVoZga2Q1aQ7yQ, иконки соцсетей (svg)
 - 01 Стихи: 1o4DC3IymyNNiWhB3zT_VC8RtePey9ISv -- «Стихи 2026» 1rcmPL0msdoE_jR4kqV68jV56HcWK3MTXVUcJhwevW1Y, «Стихи 2025» 1khrs-1bBunG2IvmH0U_3mZ8PwaDUI1v4Jek6hOS9KZU, шаблон 1_dvtIG-vAHbGuVzjkX6_aB0oFkAyvDSK9lejRgs5vIw
 - 02 Пьесы: 1RYfBpE5zeYIq2QJmHm6D0QhbKo1GtCHB (пока только шаблон)
 - 03 Проза: 105BfjULO3Tw93W44DF7aLT0E5chKZZI1 (пока только шаблон)
@@ -200,6 +200,7 @@
 - Порядок нижнего блока оглавления: Log, Облако тегов, Стихи по алфавиту, Книги и публикации, Театр, Связаться с автором.
 - Если в документе появился тег, которого ещё не было на сайте, — спросить автора: новый тег или вариант существующего (смерть/гибель, быль/было).
 - Корректура тегов -- только опечатки и возможные дубли (тот же тег в другом падеже или форме). Содержательно теги не обсуждать: не спрашивать, подходит ли тег к тексту (Москва, Киршон, Есенин и т. п. могут стоять ради неявных отсылок), не предлагать новых тегов, не отмечать, что тег встречается впервые (решение автора, 9 ноября 2026).
+- Справочник «Теги и топонимы» (00 Служебное) -- все теги по алфавиту и топонимы (из поля «Место» и тегов), со списком текстов. При каждом новом документе сверять с ним теги и места (опечатки, дубли, другая форма), после публикации обновлять в том же файле. Список собирает `scripts/tags-report.mjs`. На сайт не попадает.
 - Регистр тегов авторский: топонимы с большой буквы (Москва, Сибирь), остальное — со строчной (север, юг).
 
 ## Решения и уточнения (ноябрь 2026)
