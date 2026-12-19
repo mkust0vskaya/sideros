@@ -7,13 +7,30 @@
     "id": "stihi-2026",
     "title": "2026",
     "texts": [
-     "maloveroyatno",
-     "kochevat",
      "vizitka",
      "omul",
      "sluchay-na-severe",
      "sluchay-na-yuge",
      "korotkaya-nedelya"
+    ],
+    "cycles": [
+     {
+      "id": "albom-poshagovyy-plan",
+      "title": "Альбом «Пошаговый план»",
+      "note": "(тексты для музыкального альбома)",
+      "texts": [
+       "neyrorechka",
+       "poshagovyy-plan",
+       "ta-tiri",
+       "iris-ibis-irbis",
+       "tsifrovaya",
+       "kochevat",
+       "romans",
+       "maloveroyatno",
+       "devyat",
+       "sprosi-u-babuli"
+      ]
+     }
     ]
    },
    {

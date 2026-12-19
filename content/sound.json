@@ -1,5 +1,69 @@
 {
  "readings": [],
- "albums": [],
- "covers": []
+ "covers": [],
+ "albums": [
+  {
+   "id": "poshagovyy-plan",
+   "title": "Пошаговый план",
+   "lines": [
+    "2026",
+    "Хорошие роботы (AI Music)",
+    "Песни погибшего мира"
+   ],
+   "url": "https://open.spotify.com/album/4ykPrdOS7N2L5Ld3lNq18x",
+   "urlLabel": "Слушать в Spotify",
+   "tracks": [
+    {
+     "text": "neyrorechka",
+     "file": "audio/poshagovyy-plan/01-epigraf-neyrorechka.mp3",
+     "download": true
+    },
+    {
+     "text": "poshagovyy-plan",
+     "file": "audio/poshagovyy-plan/02-poshagovyy-plan.mp3",
+     "download": true
+    },
+    {
+     "text": "ta-tiri",
+     "file": "audio/poshagovyy-plan/03-ta-tiri.mp3",
+     "download": true
+    },
+    {
+     "text": "iris-ibis-irbis",
+     "file": "audio/poshagovyy-plan/04-iris-ibis-irbis.mp3",
+     "download": true
+    },
+    {
+     "text": "tsifrovaya",
+     "file": "audio/poshagovyy-plan/05-tsifrovaya.mp3",
+     "download": true
+    },
+    {
+     "text": "kochevat",
+     "file": "audio/poshagovyy-plan/06-kochevat.mp3",
+     "download": true
+    },
+    {
+     "text": "romans",
+     "file": "audio/poshagovyy-plan/07-marusya.mp3",
+     "download": true
+    },
+    {
+     "text": "maloveroyatno",
+     "file": "audio/poshagovyy-plan/08-maloveroyatno.mp3",
+     "download": true
+    },
+    {
+     "text": "devyat",
+     "file": "audio/poshagovyy-plan/09-devyat.mp3",
+     "download": true
+    },
+    {
+     "text": "sprosi-u-babuli",
+     "file": "audio/poshagovyy-plan/10-sprosi-u-babuli.mp3",
+     "download": true
+    }
+   ]
+  }
+ ]
 }

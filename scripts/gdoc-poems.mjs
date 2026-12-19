@@ -107,6 +107,12 @@ for (const el of tab.body.content) {
     else text[k] = v || null;
     continue;
   }
+  // посвящение: курсивная строка по правому краю сразу под названием
+  if (p.paragraphStyle.alignment === "END" && plain) {
+    const italic = p.elements.every(e => !e.textRun?.content.trim() || e.textRun.textStyle?.italic);
+    if (italic && !text.lines.some(l => l.trim())) { text.dedication = [text.dedication, typo(plain)].filter(Boolean).join("\n"); continue; }
+    notes.push(`«${text.title || "* * *"}»: строка «${plain.slice(0, 40)}» стоит по правому краю, но это не посвящение под названием. Как её показать на сайте?`);
+  }
   for (const l of runsToLines(p, `«${text.title || "* * *"}»`)) text.lines.push(typo(l));
 }
 finish();
@@ -128,7 +134,7 @@ for (const [t, inCycle] of all) {
     if (!inCycle) notes.push(`«${t.title}» уже есть в другом документе -- названия должны быть уникальны.`);
     const a = x.body.split("\n"), b = t.body.split("\n"), i = a.findIndex((l, k) => l !== b[k]);
     if (x.body !== t.body) notes.push(`«${t.title}» в альбоме отличается от основного текста: «${a[i] ?? ""}» / «${b[i] ?? ""}». Какой вариант верный?`);
-    for (const k of ["date", "place", "cycle", "book"]) if ((x[k] ?? null) !== (t[k] ?? null)) notes.push(`«${t.title}»: ${k} в альбоме «${t[k]}», в основном документе «${x[k]}».`);
+    for (const k of ["dedication", "date", "place", "cycle", "book"]) if ((x[k] ?? null) !== (t[k] ?? null)) notes.push(`«${t.title}»: ${k} в альбоме «${t[k]}», в основном документе «${x[k]}».`);
     if ([...x.tags].sort().join() !== [...t.tags].sort().join()) notes.push(`«${t.title}»: теги в альбоме и в основном документе разные.`);
     t.id = id;
     continue;
@@ -139,7 +145,7 @@ for (const [t, inCycle] of all) {
   const { titleDoc, ...rest } = t;
   // у новых текстов каждое название, переведённое из капслока, показываем автору (имена собственные теряют заглавную)
   if (!old[id] && t.title && titleDoc !== t.title && titleDoc === titleDoc.toUpperCase()) notes.push(`Название «${titleDoc}» -> «${t.title}»: регистр верный?`);
-  result[id] = { published: old[id]?.published ?? null, title: rest.title, kind: rest.kind, date: rest.date, place: rest.place, cycle: rest.cycle, book: rest.book, tags: rest.tags, body: rest.body };
+  result[id] = { published: old[id]?.published ?? null, title: rest.title, kind: rest.kind, date: rest.date, place: rest.place, cycle: rest.cycle, book: rest.book, tags: rest.tags, ...(rest.dedication && { dedication: rest.dedication }), body: rest.body };
   if (!t.date) notes.push(`«${t.title || id}»: не заполнено поле «Время».`);
 }
 
@@ -149,7 +155,7 @@ const lines = s => s.split("\n");
 for (const [id, t] of Object.entries(result)) {
   const o = old[id];
   if (!o) { report.push(`+ новый текст: «${t.title || t.body.split("\n")[0].replace(/<[^>]+>/g, "") + "…"}» (адрес: ${id})`); continue; }
-  for (const k of ["title", "date", "place", "cycle", "book"]) if ((o[k] ?? null) !== (t[k] ?? null)) report.push(`~ «${t.title}»: ${k}: «${o[k]}» -> «${t[k]}»`);
+  for (const k of ["title", "dedication", "date", "place", "cycle", "book"]) if ((o[k] ?? null) !== (t[k] ?? null)) report.push(`~ «${t.title}»: ${k}: «${o[k]}» -> «${t[k]}»`);
   if (JSON.stringify(o.tags) !== JSON.stringify(t.tags)) report.push(`~ «${t.title}»: теги: ${o.tags.join(", ")} -> ${t.tags.join(", ")}`);
   if (o.body !== t.body) {
     const a = lines(o.body), b = lines(t.body);
