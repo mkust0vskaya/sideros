@@ -12,6 +12,7 @@
    "id": "chas-pik",
    "title": "Час пик",
    "url": "https://ridero.ru/books/chas_pik/",
+   "urlLabel": "на сайте Ridero",
    "date": "2024",
    "place": "Москва",
    "lines": [
@@ -23,6 +24,7 @@
    "id": "uchenik-duraka",
    "title": "Ученик дурака",
    "url": "https://livebooks.ru/books/uchenik-duraka/",
+   "urlLabel": "на сайте Livebook",
    "date": "2015",
    "place": "Москва",
    "lines": [
@@ -34,6 +36,7 @@
    "id": "shutki-konchilis",
    "title": "Шутки кончились",
    "url": "https://www.livelib.ru/book/1000468030/reviews-shutki-konchilis-dana-sideros",
+   "urlLabel": "отзывы на LiveLib",
    "date": "2011",
    "place": "Москва",
    "lines": [
