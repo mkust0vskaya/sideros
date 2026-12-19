@@ -149,6 +149,11 @@ for (const [t, inCycle] of all) {
   if (!t.date) notes.push(`«${t.title || id}»: не заполнено поле «Время».`);
 }
 
+/* ---------- латинские буквы внутри русских слов: на вид не отличить, но поиск и сортировка ломаются ---------- */
+for (const t of Object.values(result)) for (const s of [t.title || "", t.dedication || "", t.place || "", t.cycle || "", t.book || "", ...t.tags, ...t.body.replace(/<[^>]+>/g, "").split("\n")])
+  for (const w of s.match(/[\p{L}\u0301]+/gu) || []) if (/\p{Script=Latin}/u.test(w) && /\p{Script=Cyrillic}/u.test(w))
+    notes.push(`«${t.title || "* * *"}»: в слове «${w}» есть латинские буквы: ${[...w].filter(c => /\p{Script=Latin}/u.test(c)).join(", ")}. Заменить на русские?`);
+
 /* ---------- сводка ---------- */
 const report = [];
 const lines = s => s.split("\n");
