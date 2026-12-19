@@ -308,3 +308,6 @@ body.home-fixed .dscroll{overflow-y:auto;padding-right:12px;scrollbar-width:thin
 
 /* случайный текст появляется, когда выбран (без мелькания) */
 html.js .dscroll:not(.ready){visibility:hidden}
+
+/* данные книги или альбома не должны заходить под закреплённый заголовок */
+.phead + .bookmeta{margin-top:0}
