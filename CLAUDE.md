@@ -19,7 +19,7 @@
 
 ## Где что на Диске (id)
 - Корневая папка !SAIT-SIDEROS: 1KXqr9bBDbfJ_Nwn4eMcikbbA-7ikLR6v
-- 00 Служебное: 1IzCl418F2FaFClc9HG11mmfLspdahNOn -- «Главная» 1wBY47nYEPajMLibN4hel2CY0U8FQCYHWy-JUe150SYk, «Книги и публикации» 1UAag2N5MV7aj95thL1rKRzO58N37R9v18WzfFP8vYNo, «Театр» 1CJOjsRMKdvSCPLOhceeAPaGcvwiQtkFy1GOMWCU7Cd4, «Log — дежурные записи» 1aTXKG4zJt9C7rpqKStVwGk07px-dufyjOGtMl8PljZM, «Теги и топонимы — справочник» 1T3Lupw0raNezFEt8dKXq4RZOu0YsRaVoZga2Q1aQ7yQ, иконки соцсетей (svg)
+- 00 Служебное: 1IzCl418F2FaFClc9HG11mmfLspdahNOn -- «Главная» 1wBY47nYEPajMLibN4hel2CY0U8FQCYHWy-JUe150SYk, «Книги и публикации» 1UAag2N5MV7aj95thL1rKRzO58N37R9v18WzfFP8vYNo, «Театр» 1CJOjsRMKdvSCPLOhceeAPaGcvwiQtkFy1GOMWCU7Cd4, «Log — дежурные записи» 1aTXKG4zJt9C7rpqKStVwGk07px-dufyjOGtMl8PljZM, «Надписи сайта — меню, кнопки, подсказки» 1bGb4LhLaFWWga2ZIIuacNiFeH0uqARSZAOFPLvoIILs, «Теги и топонимы — справочник» 1T3Lupw0raNezFEt8dKXq4RZOu0YsRaVoZga2Q1aQ7yQ, иконки соцсетей (svg)
 - 01 Стихи: 1o4DC3IymyNNiWhB3zT_VC8RtePey9ISv -- «Стихи 2026» 1rcmPL0msdoE_jR4kqV68jV56HcWK3MTXVUcJhwevW1Y, «Стихи 2025» 1khrs-1bBunG2IvmH0U_3mZ8PwaDUI1v4Jek6hOS9KZU, шаблон 1_dvtIG-vAHbGuVzjkX6_aB0oFkAyvDSK9lejRgs5vIw
 - 02 Пьесы: 1RYfBpE5zeYIq2QJmHm6D0QhbKo1GtCHB (пока только шаблон)
 - 03 Проза: 105BfjULO3Tw93W44DF7aLT0E5chKZZI1 (пока только шаблон)
@@ -38,6 +38,11 @@
 - Новое на сайте видно только тем, кто пришёл сам: значок «new» и раздел «Лог».
 - Любое новое решение проверять на соответствие этому принципу.
 
+
+## Сайт и Диск совпадают (обязательно)
+- На сайте не должно быть ничего, чего нет в папке !SAIT-SIDEROS на Диске (решение автора, 19 декабря 2026). Любое добавление или правка на сайте -- текст, описание, запись, файл, надпись интерфейса -- в тот же заход записывается на Диск: в документ с текстами (служебные строки красным) или в технический документ.
+- Куда что: тексты -- «Стихи ГГГГ», пьесы, проза; альбомы и записи, включая данные внутри MP3, -- «Звук — список записей»; готовые MP3 -- папка «MP3 для сайта» внутри папки альбома; книги, публикации, театр, «Главная», дежурные записи Log -- одноимённые документы; меню, кнопки, подсказки, сообщения -- «Надписи сайта — меню, кнопки, подсказки»; теги и места -- «Теги и топонимы — справочник». Настоящие записи Log (с запуска сайта) -- отдельный документ в «00 Служебное», завести при первой записи.
+- Перед каждой отправкой на GitHub сверять сайт с документами; расхождения показывать автору.
 
 ## Порядок работы с новым документом (обязательно)
 1. Прочитать документ, разобрать структуру по правилам ниже.
