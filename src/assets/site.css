@@ -311,3 +311,8 @@ html.js .dscroll:not(.ready){visibility:hidden}
 
 /* данные книги или альбома не должны заходить под закреплённый заголовок */
 .phead + .bookmeta{margin-top:0}
+
+/* альбом внутри ленты года */
+.feed h2.cyc{font-size:calc(28px * var(--s));line-height:1.25;margin:0 0 40px;padding-top:40px;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--head) + var(--ph, 0px))}
+article.piece h2 .num{color:var(--menu)}
+.feed .cycnote{font-size:calc(14px * var(--s));color:var(--crumbs);margin:-28px 0 40px}

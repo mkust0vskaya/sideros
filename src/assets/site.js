@@ -20,9 +20,15 @@
     const b = e.target.closest("button.tw:not(.empty)"); if (!b) return;
     const ul = b.closest(".row").nextElementSibling; if (!ul) return;
     ul.hidden = !ul.hidden; b.classList.toggle("open", !ul.hidden);
+    if (active) highlight(active.dataset.id);
   });
   function highlight(id){
     $("#tree").querySelectorAll("a[data-text]").forEach(a => a.classList.toggle("cur", a.dataset.text === id));
+    // альбом свёрнут -- подсвечиваем его название; меню само не раскрывается
+    $("#tree").querySelectorAll("a[data-cycle]").forEach(a => {
+      const ul = a.closest(".row").nextElementSibling;
+      a.classList.toggle("cur", ul.hidden && !!ul.querySelector("a.cur"));
+    });
   }
   if (location.pathname === "/" && location.hash === "#contact-block") $("#tree [data-contact]")?.classList.add("cur");
 
@@ -78,7 +84,9 @@
     const ph = $(".phead");
     const line = Math.max(innerHeight * 0.35, (ph ? ph.getBoundingClientRect().bottom : 0) + 40);
     let cur = list[0];
-    for (const a of list) if (a.getBoundingClientRect().top <= line) cur = a;
+    // первый текст альбома начинается с названия альбома
+    const startOf = a => { let e = a; while (e.previousElementSibling?.matches(".cyc, .cycnote")) e = e.previousElementSibling; return e; };
+    for (const a of list) if (startOf(a).getBoundingClientRect().top <= line) cur = a;
     // на самой ленте без прокрутки адрес остаётся адресом ленты
     if (active === null && scrollY === 0 && !feedEl()?.dataset.target){ active = cur; highlight(cur.dataset.id); setBar(cur); return; }
     activate(cur);
@@ -87,12 +95,30 @@
   let holdSpy = false, ticking = false;
   addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, { passive: true });
 
+  // слежение включается, когда плавная прокрутка действительно остановилась (длинная лента едет дольше секунды)
+  let settle = 0;
+  function whenSettled(){
+    clearInterval(settle);
+    let last = -1, same = 0;
+    settle = setInterval(() => {
+      same = scrollY === last ? same + 1 : 0; last = scrollY;
+      if (same >= 3){ clearInterval(settle); holdSpy = false; }
+    }, 100);
+  }
   function goTo(a, smooth){
     holdSpy = true;
     a.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     active = null; activate(a);
-    const release = () => { holdSpy = false; };
-    if (smooth) { addEventListener("scrollend", release, { once: true }); setTimeout(release, 1500); } else requestAnimationFrame(release);
+    if (smooth) whenSettled(); else requestAnimationFrame(() => { holdSpy = false; });
+  }
+  // название альбома в ленте: адрес остаётся адресом альбома, пока читатель не начал листать
+  function goToCycle(h, smooth){
+    holdSpy = true;
+    h.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    let a = h.nextElementSibling; while (a && !a.matches("article")) a = a.nextElementSibling;
+    active = a; highlight(a.dataset.id); setBar(a);
+    document.title = h.textContent + " -- " + document.title.split(" -- ").pop();
+    if (smooth) whenSettled(); else requestAnimationFrame(() => requestAnimationFrame(() => { holdSpy = false; }));
   }
   // страница текста: подгружаем всю ленту и останавливаемся на нём
   async function loadFeed(){
@@ -104,7 +130,8 @@
       const doc = new DOMParser().parseFromString(await r.text(), "text/html");
       const full = doc.querySelector(".feed"); if (!full) return;
       f.innerHTML = full.innerHTML;
-      const a = document.getElementById("t-" + f.dataset.target);
+      const a = document.getElementById(f.dataset.target);
+      if (a && a.matches(".cyc")){ goToCycle(a, false); return; }
       if (a){
         goTo(a, false);
         // шрифты и размер окна могут сдвинуть текст: выравниваем, пока читатель не начал листать сам
@@ -122,6 +149,11 @@
   document.addEventListener("click", e => {
     const l = e.target.closest('a[href^="/"]');
     if (!l || !isFeed || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const cy = [...document.querySelectorAll(".feed .cyc")].find(h => h.dataset.url === l.getAttribute("href"));
+    if (cy){
+      e.preventDefault(); history.pushState(null, "", cy.dataset.url);
+      goToCycle(cy, true); if (mobile()) setCollapsed(true); return;
+    }
     const a = pieces().find(p => p.dataset.url === l.getAttribute("href")); if (!a) return;
     e.preventDefault();
     history.pushState(null, "", a.dataset.url);
@@ -130,7 +162,8 @@
   });
   addEventListener("popstate", () => {
     const a = pieces().find(p => p.dataset.url === location.pathname);
-    if (a) goTo(a, false); else if (isFeed) location.reload();
+    const cy = [...document.querySelectorAll(".feed .cyc")].find(h => h.dataset.url === location.pathname);
+    if (a) goTo(a, false); else if (cy) goToCycle(cy, false); else if (isFeed) location.reload();
   });
 
   /* ---------- алфавит ---------- */
