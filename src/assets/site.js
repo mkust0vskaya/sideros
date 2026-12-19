@@ -318,7 +318,7 @@
   const resultsEl = document.getElementById("results");
 
   // как в прототипе: фразы в кавычках ищутся целиком, слова -- по основе и по началу
-  const norm = s => s.toLowerCase().replace(/ё/g, "е");
+  const norm = s => s.toLowerCase().replace(/\u0301/g, "").replace(/ё/g, "е");   // знак ударения поиску не мешает
   const ENDINGS = ["иями","ями","ами","ией","ием","иях","ого","его","ому","ему","ыми","ими","ой","ей","ом","ем","ам","ям","ах","ях","ую","юю","ая","яя","ое","ее","ые","ие","ый","ий","ов","ев","ию","ья","ье","ьи","ью","а","я","о","е","ы","и","у","ю","ь","й"];
   const stem = w => { for (const x of ENDINGS) if (w.length - x.length >= 3 && w.endsWith(x)) return w.slice(0, -x.length); return w; };
   const toks = s => norm(s).split(/[^a-zа-я0-9-]+/).filter(Boolean);
