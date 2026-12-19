@@ -12,6 +12,9 @@ for (const f of process.argv.slice(2)) {
     const st = p.paragraphStyle.namedStyleType, s = p.elements.map(e => e.textRun?.content || "").join("").replace(/\u000b/g, " ").trim();
     if (s && st === "HEADING_2") title = low(s);
     if (s && st === "HEADING_3" && /^\d+\./.test(s)) title = low(s.replace(/^\d+\.\s*/, "").replace(/\s*\(.*\)$/, ""));   // треки альбома
+    // стихи без названия -- по первой строке, как в меню сайта
+    if (title === "* * *" && s && st === "NORMAL_TEXT" && p.paragraphStyle.alignment !== "END")
+      title = p.elements.map(e => e.textRun?.content || "").join("").split(/[\u000b\n]/).find(x => x.trim()).trim().replace(/[.,;:—–-]+$/, "") + "…";
     const m = s.match(/^(Место|Теги)\s*:\s*(.*)$/);
     if (m?.[1] === "Место") add(places, m[2].trim(), title);
     if (m?.[1] === "Теги") m[2].split(",").map(x => x.trim()).forEach(g => add(tags, g, title));
