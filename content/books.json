@@ -3,11 +3,26 @@
   {
    "id": "sluchaynoe-zhivoe-sushchestvo",
    "title": "Случайное живое существо",
-   "status": "Книга готовится к изданию"
+   "status": "Книга готовится к изданию",
+   "lines": [
+    "Издательство Norea"
+   ]
+  },
+  {
+   "id": "chas-pik",
+   "title": "Час пик",
+   "url": "https://ridero.ru/books/chas_pik/",
+   "date": "2024",
+   "place": "Москва",
+   "lines": [
+    "Издательство Ridero",
+    "ISBN 978-5-0062-4516-7"
+   ]
   },
   {
    "id": "uchenik-duraka",
    "title": "Ученик дурака",
+   "url": "https://livebooks.ru/books/uchenik-duraka/",
    "date": "2015",
    "place": "Москва",
    "lines": [
@@ -18,6 +33,7 @@
   {
    "id": "shutki-konchilis",
    "title": "Шутки кончились",
+   "url": "https://www.livelib.ru/book/1000468030/reviews-shutki-konchilis-dana-sideros",
    "date": "2011",
    "place": "Москва",
    "lines": [

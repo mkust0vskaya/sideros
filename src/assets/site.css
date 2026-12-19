@@ -184,7 +184,7 @@ body.hc .srec{border-color:#999}
 .tracks{margin:12px 0 0}
 .tracks li{margin:0 0 14px;scroll-margin-top:calc(var(--head) + var(--ph, 0px));color:var(--menu)}
 .also{font-size:calc(14px * var(--s));color:var(--crumbs);margin:4px 0 0}
-.pubs .ext, p .ext{color:var(--menu);font-size:calc(14px * var(--s))}
+.pubs .ext, p .ext, .phead .ext{color:var(--menu);font-size:calc(14px * var(--s))}
 .tracks li a{color:var(--text);border-bottom:1px solid var(--rule)}
 .tracks .player{margin-top:6px}
 .flash{animation:flash 1.6s ease-out}
