@@ -1,7 +1,7 @@
 // Теги и места из документов со стихами -- для справочника «Теги и топонимы» на Диске (00 Служебное).
 // Запуск: node scripts/tags-report.mjs .cache/gdocs/stihi-2026.json .cache/gdocs/stihi-2025.json
 import fs from "node:fs";
-const TOPO = ["Казань", "Москва", "Сибирь"];   // теги-топонимы; новые дописывать сюда
+const TOPO = ["Америка", "Казань", "Москва", "Одесса", "Сибирь", "Украина"];   // теги-топонимы; новые дописывать сюда
 const tags = {}, places = {}, sets = {},   // sets -- книги, циклы, альбомы
   add = (m, k, t) => { if (k) (m[k] ||= new Set()).add(t); };
 const low = s => s.split(/\s+/).map((w, i) => /^([А-ЯЁ]\.)+$/.test(w) ? w : i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(" ");
@@ -12,7 +12,7 @@ for (const f of process.argv.slice(2)) {
     if (!p) continue;
     const st = p.paragraphStyle.namedStyleType, s = p.elements.map(e => e.textRun?.content || "").join("").replace(/\u000b/g, " ").trim();
     if (s && st === "HEADING_2") title = low(s);
-    if (s && st === "HEADING_3" && /^\d+\./.test(s)) title = low(s.replace(/^\d+\.\s*/, "").replace(/\s*\(.*\)$/, ""));   // треки альбома
+    if (s && st === "HEADING_3" && /^\d+\.\s*\S/.test(s)) title = low(s.replace(/^\d+\.\s*/, "").replace(/\s*\(.*\)$/, ""));   // треки альбома
     // стихи без названия -- по первой строке, как в меню сайта
     if (title === "* * *" && s && st === "NORMAL_TEXT" && p.paragraphStyle.alignment !== "END")
       title = p.elements.map(e => e.textRun?.content || "").join("").split(/[\u000b\n]/).find(x => x.trim()).trim().replace(/[.,;:—–-]+$/, "") + "…";
