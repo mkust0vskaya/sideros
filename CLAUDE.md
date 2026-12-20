@@ -21,7 +21,7 @@
 - Корневая папка !SAIT-SIDEROS: 1KXqr9bBDbfJ_Nwn4eMcikbbA-7ikLR6v
 - 00 Служебное: 1IzCl418F2FaFClc9HG11mmfLspdahNOn -- «Главная» 1wBY47nYEPajMLibN4hel2CY0U8FQCYHWy-JUe150SYk, «Книги и публикации» 1UAag2N5MV7aj95thL1rKRzO58N37R9v18WzfFP8vYNo, «Театр» 1CJOjsRMKdvSCPLOhceeAPaGcvwiQtkFy1GOMWCU7Cd4, «Пьесы — описания для сайта» 1c544MsYeXoulG0EPTNSGgS3KMmKSxuVW0biu2c8q3WQ, «Log — дежурные записи» 1aTXKG4zJt9C7rpqKStVwGk07px-dufyjOGtMl8PljZM, «Надписи сайта — меню, кнопки, подсказки» 1bGb4LhLaFWWga2ZIIuacNiFeH0uqARSZAOFPLvoIILs, «Теги и топонимы — справочник» 1T3Lupw0raNezFEt8dKXq4RZOu0YsRaVoZga2Q1aQ7yQ, иконки соцсетей (svg)
 - 01 Стихи: 1o4DC3IymyNNiWhB3zT_VC8RtePey9ISv -- «Стихи 2026» 1rcmPL0msdoE_jR4kqV68jV56HcWK3MTXVUcJhwevW1Y, «Стихи 2025» 1khrs-1bBunG2IvmH0U_3mZ8PwaDUI1v4Jek6hOS9KZU, «Стихи 2022» 11ZMlYH6lIhzQ8lx5ggVi5dZevaQPfz8aKHJUQ7gTdls, «Стихи 2023» 18ERDvWn3OC-WX54VHtzhuLujNuTJosp-gHaOeen3tqU, «Стихи 2024» 17Xc0RmJA-NS2VO32s4Uo4bcwsAJvZc9KpXnEOm-Ib5w, шаблон 1_dvtIG-vAHbGuVzjkX6_aB0oFkAyvDSK9lejRgs5vIw
-- 02 Пьесы: 1RYfBpE5zeYIq2QJmHm6D0QhbKo1GtCHB -- «Оборона» 1sQBTQ-D19uCH_p32d9rR6JTAA4YbKnz_P5Q-1aEhqCY, «ЗАТО» 1JnEZNjpJtJEKieCexh3BzCEBRxRTY1NcDrfRWgMaQj4, «Стена живых» 1pcX8FAAgsOytvPXZXdWaXcsJSO7ZGXTAgqJ0ObMt7D0, «Всем кого касается» 1Ab0jMir9eXt1MO6a4ZIOoAoFDk4XJfbbXjpfoFQv4n4 и её vegan version 1aZKXHmx6Eegb7_VGbhp7zgBqq1S6NVBDa17ffdC9fxU, «Чёрный апельсин» 1pUzAnykWl471ab9IWrYigCLjhOMzbE7mOdewCuNsBiQ, шаблон 1cNKp_y2Huy1oBNfAE-8pgkP8zKxgIKfnECMMk0vd0Ko
+- 02 Пьесы: 1RYfBpE5zeYIq2QJmHm6D0QhbKo1GtCHB -- папка «Файлы для сайта» (DOCX и PDF для скачивания) 1J8zzcHBIyD5R1y18UI13utY8YR5GY_vt, «Оборона» 1sQBTQ-D19uCH_p32d9rR6JTAA4YbKnz_P5Q-1aEhqCY, «ЗАТО» 1JnEZNjpJtJEKieCexh3BzCEBRxRTY1NcDrfRWgMaQj4, «Стена живых» 1pcX8FAAgsOytvPXZXdWaXcsJSO7ZGXTAgqJ0ObMt7D0, «Всем кого касается» 1Ab0jMir9eXt1MO6a4ZIOoAoFDk4XJfbbXjpfoFQv4n4 и её vegan version 1aZKXHmx6Eegb7_VGbhp7zgBqq1S6NVBDa17ffdC9fxU, «Чёрный апельсин» 1pUzAnykWl471ab9IWrYigCLjhOMzbE7mOdewCuNsBiQ, шаблон 1cNKp_y2Huy1oBNfAE-8pgkP8zKxgIKfnECMMk0vd0Ko
 - 03 Проза: 105BfjULO3Tw93W44DF7aLT0E5chKZZI1 (пока только шаблон)
 - 04 Звук: 17ZV-XNQQncNqSV2yz6Vu408xOrRQMDwN -- «Звук — список записей» 1S910LDO4RAmE4DivGSrfFdhrio8SH7c4CSxHmVqqPOw
 
@@ -38,6 +38,9 @@
 - Новое на сайте видно только тем, кто пришёл сам: значок «new» и раздел «Лог».
 - Любое новое решение проверять на соответствие этому принципу.
 
+
+## Язык надписей
+- Надписи сайта -- человеческим языком, от первого лица, как автор говорит сам. Никакого канцелярита («по вопросам постановки», «осуществляется», «связаться с автором») (решение автора, 20 декабря 2026).
 
 ## Сайт и Диск совпадают (обязательно)
 - На сайте не должно быть ничего, чего нет в папке !SAIT-SIDEROS на Диске (решение автора, 19 декабря 2026). Любое добавление или правка на сайте -- текст, описание, запись, файл, надпись интерфейса -- в тот же заход записывается на Диск: в документ с текстами (служебные строки красным) или в технический документ.
@@ -155,7 +158,7 @@
 - Перед запуском проверить, что сайт открывается из России (2–3 человека, без VPN).
 
 ## Пьесы
-- В карточке пьесы и на странице пьесы — строка «По вопросам постановки -- связаться с автором». Только на сайте: внутри документов и файлов пьес (PDF, DOCX) нет ничего, кроме имени автора, самой пьесы и, в конце, даты написания и города, если он указан. Никаких контактов, телефонов, «связаться с автором» (решение автора, 19 декабря 2026).
+- В карточке пьесы и на странице пьесы -- фраза «Если вы хотите поставить пьесу или сделать читку, напишите мне.», «напишите мне» -- ссылка на контакты. На странице пьесы скачивание и эта фраза стоят на самом верху, над названием, а не в конце (решение автора, 20 декабря 2026). Только на сайте: внутри документов и файлов пьес (PDF, DOCX) нет ничего, кроме имени автора, самой пьесы и, в конце, даты написания и города, если он указан. Никаких контактов, телефонов, «связаться с автором» (решение автора, 19 декабря 2026).
 - Как собирается: ответы documents.get по документам пьес и текст «Описаний» кладутся в папку (сейчас `.cache/playdocs`), `scripts/gdoc-plays.mjs <папка> --write` пишет `content/texts/pyesy.json`, `scripts/play-files.mjs` делает DOCX и PDF в `content/files`, затем `npm run build`. После любой правки в документе пьесы повторить всё, иначе файлы для скачивания отстанут от страницы.
 - На странице пьесы ремарки курсивом, имена капслоком, сноски -- в конце; в DOCX сноски настоящие, внизу страницы. Имя файла у читателя: «Дана Сидерос -- Стена живых.pdf».
 - Единое оформление документа пьесы (автор просила привести все к шаблону, 19 декабря 2026): автор обычной строкой; название -- «Заголовок 2»; «ДЕЙСТВУЮЩИЕ ЛИЦА» и каждая сцена (день, пролог, приложение) -- «Заголовок 3»; список ролей «ИМЯ -- описание»; реплика «ИМЯ. Текст», имя капслоком, без жирного; ремарка курсивом, внутри реплики -- «ИМЯ. (ремарка) Текст»; стихи, письма и монологи без ремарок -- прямым; ёлочки и `--`. Жесты в квадратных скобках («Всем кого касается») -- прямым, скобки сохранять: это не подзаголовки.

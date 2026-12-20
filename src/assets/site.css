@@ -319,6 +319,7 @@ p.ded{text-align:right;font-style:italic;font-size:calc(15px * var(--s));color:v
 /* текст пьесы: отступы -- как в документе, у реплики вторая строка с отступом */
 .acts .s{margin:0 .4em;color:var(--menu)}
 .acts .y{color:var(--menu)}
+.playtop{margin:0 0 52px}
 .play{overflow-wrap:break-word}
 .play p{margin:0}
 .play p.gap{margin-top:1.1em}
