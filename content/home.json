@@ -38,5 +38,21 @@
    "ВКонтакте",
    "https://vk.ru/dana_sideros"
   ]
- ]
+ ],
+ "search": {
+  "description": "Официальный сайт Даны Сидерос: стихи, пьесы, песни, книги и постановки.",
+  "preview": "Стихи, пьесы, песни, книги и постановки.",
+  "alternateName": [
+   "Dana Sideros",
+   "lllytnik"
+  ],
+  "jobTitle": [
+   "поэт",
+   "драматург"
+  ],
+  "sameAs": [
+   "https://ru.wikipedia.org/wiki/Дана_Сидерос",
+   "https://www.wikidata.org/wiki/Q48947433"
+  ]
+ }
 }
