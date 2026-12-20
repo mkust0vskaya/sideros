@@ -91,13 +91,13 @@ for (const c of cards) {
   if (!year.includes(c.date)) notes.push(`${title}: год в карточке ${c.date}, в документе «${year}»`);
   const name = `sideros-${p.id}`;
   texts[p.id] = { title, mark: p.mark, kind: "play", author: d.author, date: c.date, acts: c.acts, genre: c.genre, cast: c.cast, annotation: c.annotation.join("\n"), tags: [],
-    files: [{ url: `${name}.docx`, label: "DOCX" }, { url: `${name}.pdf`, label: "PDF" }], notes: d.notes, body: d.body };
+    files: [{ url: `${name}.pdf`, label: "PDF" }], notes: d.notes, body: d.body };
   if (p.alt) {
     const a = parse(p.alt.src), n = `${name}-${p.alt.suffix}`;
     const A = d.body.split("\n"), B = a.body.split("\n");
     const diff = A.length === B.length ? A.filter((l, i) => l !== B[i]).length : -1;
     console.log(`${title}: вторая версия отличается в ${diff} репликах`);
-    texts[p.id].version = { name: p.alt.name, note: p.alt.note, files: [{ url: `${n}.docx`, label: "DOCX" }, { url: `${n}.pdf`, label: "PDF" }] };
+    texts[p.id].version = { name: p.alt.name, note: p.alt.note, files: [{ url: `${n}.pdf`, label: "PDF" }] };
     versions[p.id] = { title, author: a.author, name: p.alt.name, notes: a.notes, body: a.body };
   }
   console.log(`${title}: ${d.body.length} знаков, сцен ${(d.body.match(/^### /gm) || []).length}, сносок ${d.notes.length}, автор: ${d.author}`);

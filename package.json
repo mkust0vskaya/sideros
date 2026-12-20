@@ -11,7 +11,6 @@
     "@11ty/eleventy": "3.1.8",
     "@fontsource/pt-sans": "5.3.0",
     "@fontsource/pt-serif": "5.3.0",
-    "docx": "9.18.0",
     "node-id3": "0.2.9",
     "pagefind": "1.6.0",
     "wasm-media-encoders": "0.7.0"

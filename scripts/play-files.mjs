@@ -1,4 +1,4 @@
-// Файлы пьес для скачивания: content/files/*.docx и *.pdf. Запуск: node scripts/play-files.mjs
+// Файлы пьес для скачивания: content/files/*.pdf. Запуск: node scripts/play-files.mjs
 // Внутри только автор, название, текст, дата и город -- никаких контактов (CLAUDE.md, «Пьесы»).
 // PDF печатает установленный на компьютере Google Chrome.
 import fs from "node:fs";
@@ -6,8 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { AlignmentType, Document, Footer, FootnoteReferenceRun, HeadingLevel, Packer, PageNumber, Paragraph, TextRun } from "docx";
-import { playBlocks, playHtml } from "../lib/play.js";
+import { playHtml } from "../lib/play.js";
 
 const DIR = process.env.CONTENT_DIR || "content", OUT = `${DIR}/files`;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -15,33 +14,6 @@ const plays = JSON.parse(fs.readFileSync(`${DIR}/texts/pyesy.json`, "utf8"));
 const versions = JSON.parse(fs.readFileSync(`${DIR}/play-versions.json`, "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-
-/* ---------- DOCX ---------- */
-const FONT = "Times New Roman";
-async function docx(p, file) {
-  const runs = list => list.map(r => r.note ? new FootnoteReferenceRun(r.note) : new TextRun({ text: r.t, italics: r.i, bold: r.b }));
-  const children = [
-    new Paragraph({ children: [new TextRun(p.author)] }),
-    new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(p.title + (p.mark || ""))] }),
-    ...playBlocks(p.body).map(b => b.type === "head"
-      ? new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(b.text[0].t)] })
-      : new Paragraph({
-        alignment: b.type === "center" ? AlignmentType.CENTER : AlignmentType.LEFT,
-        spacing: { before: b.gap ? 240 : b.type === "cue" ? 60 : 0 },
-        indent: b.type === "cue" || b.type === "role" ? { left: 360, hanging: 360 } : undefined,
-        children: [...(b.who ? [new TextRun(b.who + (b.text.length ? " " : ""))] : []), ...runs(b.text)],
-      })),
-  ];
-  const head = (size, before, after) => ({ run: { font: FONT, size, bold: true, color: "000000" }, paragraph: { spacing: { before, after }, keepNext: true } });
-  const doc = new Document({
-    creator: p.author, lastModifiedBy: p.author, title: p.title, description: "",
-    styles: { default: { document: { run: { font: FONT, size: 24, language: { value: "ru-RU" } }, paragraph: { spacing: { line: 276 } } }, heading1: head(36, 120, 360), heading2: head(26, 480, 200), footnoteText: { run: { font: FONT, size: 20 } } } },
-    footnotes: Object.fromEntries((p.notes || []).map((n, i) => [i + 1, { children: [new Paragraph({ children: [new TextRun(" " + n)] })] }])),
-    sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1418, right: 1134 } } },
-      footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 20 })] })] }) }, children }],
-  });
-  fs.writeFileSync(file, await Packer.toBuffer(doc));
-}
 
 /* ---------- PDF ---------- */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "plays-"));
@@ -66,7 +38,7 @@ function pdf(p, file) {
 
 const jobs = Object.entries(plays).flatMap(([id, t]) => [[t, t.files], ...(t.version ? [[{ ...versions[id], mark: t.mark }, t.version.files]] : [])]);
 for (const [p, files] of jobs) for (const f of files) {
-  await (f.label === "PDF" ? pdf : docx)(p, `${OUT}/${f.url}`);
+  pdf(p, `${OUT}/${f.url}`);
   console.log(f.url, Math.round(fs.statSync(`${OUT}/${f.url}`).size / 1024) + " КБ");
 }
 fs.rmSync(tmp, { recursive: true, force: true });
