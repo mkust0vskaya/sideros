@@ -279,7 +279,12 @@ body.home-fixed .dscroll{overflow-y:auto;padding-right:12px;scrollbar-width:thin
   .layout{display:block;padding:0}
   main{max-width:none}
   body{font-size:12pt;color:#000}
-  article.piece{break-inside:avoid-page;margin-bottom:2em}
+  article.piece{margin-bottom:3em}
+  .poem{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  .pmeta{break-before:avoid}
+  .phead,article.piece{padding-top:0;margin-top:0}
+  .orn{display:none}
   a{border:0 !important}
 }
 @media (max-width:900px){
@@ -334,4 +339,4 @@ p.ded{text-align:right;font-style:italic;font-size:calc(15px * var(--s));color:v
 .fn a{padding:0 .15em;color:var(--accent)}
 .fnotes{margin:3em 0 0;padding:1em 0 0 1.4em;border-top:1px solid var(--rule);font-size:calc(14px * var(--s));color:var(--crumbs)}
 .fnotes li,.fn a{scroll-margin-top:calc(var(--head) + var(--ph, 0px) + 1em)}
-@media print{article.piece:has(.play){break-inside:auto}.acts,.rights,.fnotes a{display:none}}
+@media print{.acts,.rights,.fnotes a{display:none}}
