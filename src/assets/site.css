@@ -4,7 +4,7 @@
   --menu:#777777;
   --crumbs:#666666;
   --rule:#e6e6e6;
-  --accent:#0996ab;   /* единственный акцентный цвет: значок new, листик vegan version, кнопка Aa */
+  --accent:#0996ab;   /* единственный акцентный цвет: значок new, листик кнопка Aa */
   --serif: "PT Serif", Georgia, "Times New Roman", serif;
 }
 *{box-sizing:border-box}
@@ -219,6 +219,7 @@ a.snd svg{margin-left:1px}
 .panel{margin:-4px 0 18px}
 .plays .panel .m{margin:0 0 10px}
 .panel .annot{font-size:calc(15px * var(--s));line-height:1.55;margin:0}
+.panel .annot + .annot{margin-top:.6em}
 .panel .pubs{margin:0}
 .panel .pubs li{margin-bottom:.9em;font-size:calc(16px * var(--s))}
 .plays .m{font-size:calc(14px * var(--s));color:var(--crumbs);line-height:1.6;margin:0 0 14px}
@@ -227,14 +228,9 @@ a.snd svg{margin-left:1px}
 .acts a{border-bottom:1px solid var(--rule)}
 .acts a:hover{border-color:var(--text)}
 .rights{font-size:calc(14px * var(--s));color:var(--crumbs);margin:10px 0 0}
-.ver{margin:14px 0 6px;font-size:calc(15px * var(--s));color:var(--crumbs);display:flex;align-items:center;gap:6px}
-.ver svg{color:var(--accent)}
 .playmeta{font-size:calc(14px * var(--s));color:var(--crumbs);line-height:1.6;margin:-12px 0 24px}
 
 /* подсказка «?» */
-.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1px solid #bbb;border-radius:50%;font:calc(11px * var(--s))/1 system-ui,sans-serif;color:var(--menu);cursor:help;outline:0}
-.info .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:240px;background:#fff;border:1px solid #ddd;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:7px 10px;font:calc(13px * var(--s))/1.45 var(--serif);color:var(--crumbs);z-index:6;text-align:left}
-.info:hover .tip,.info:focus .tip{display:block}
 
 .cat{font:calc(28px * var(--s))/1.2 var(--serif);color:var(--text);margin:24px 0 32px;letter-spacing:.04em}
 
@@ -319,3 +315,22 @@ article.piece h2 .num{color:var(--menu)}
 
 /* посвящение под названием */
 p.ded{text-align:right;font-style:italic;font-size:calc(15px * var(--s));color:var(--crumbs);margin:-8px 0 24px}
+
+/* текст пьесы: отступы -- как в документе, у реплики вторая строка с отступом */
+.acts .s{margin:0 .4em;color:var(--menu)}
+.acts .y{color:var(--menu)}
+.play{overflow-wrap:break-word}
+.play p{margin:0}
+.play p.gap{margin-top:1.1em}
+.play p.cue{padding-left:1.5em;text-indent:-1.5em;margin-top:.35em}
+.play p.cue.gap{margin-top:1.1em}
+.play p.role{padding-left:1.5em;text-indent:-1.5em}
+.play p.center{text-align:center}
+.play .who{letter-spacing:.04em}
+.play h2.scene{font-size:calc(17px * var(--s));letter-spacing:.06em;color:var(--crumbs);margin:3.2em 0 1.4em;scroll-margin-top:calc(var(--head) + var(--ph, 0px))}
+.play h2.scene:first-child{margin-top:0}
+.fn{font-size:.7em;line-height:0}
+.fn a{padding:0 .15em;color:var(--accent)}
+.fnotes{margin:3em 0 0;padding:1em 0 0 1.4em;border-top:1px solid var(--rule);font-size:calc(14px * var(--s));color:var(--crumbs)}
+.fnotes li,.fn a{scroll-margin-top:calc(var(--head) + var(--ph, 0px) + 1em)}
+@media print{article.piece:has(.play){break-inside:auto}.acts,.rights,.fnotes a{display:none}}

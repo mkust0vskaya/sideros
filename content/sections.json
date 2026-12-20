@@ -87,7 +87,13 @@
   "id": "pyesy",
   "title": "Пьесы",
   "subs": [],
-  "texts": []
+  "texts": [
+   "stena-zhivykh",
+   "oborona",
+   "vsem-kogo-kasaetsya",
+   "chernyy-apelsin",
+   "zato"
+  ]
  },
  {
   "id": "proza",
